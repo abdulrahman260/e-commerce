@@ -23,11 +23,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = '-95t%=#4o3@l-(-%ok9*h%n3!0(sdchjn%+_$5#umaj-!3bg*7'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "e-commerce-lilac-six-34.vercel.app",
+    "e-commerce-git-main-abdul-rahman23.vercel.app",
+    "e-commerce-7fj5mpyin-abdul-rahman23.vercel.app",
+]
+CSRF_TRUSTED_ORIGINS = [
+    "https://e-commerce-lilac-six-34.vercel.app",
+    "https://e-commerce-git-main-abdul-rahman23.vercel.app",
+    "https://e-commerce-7fj5mpyin-abdul-rahman23.vercel.app",
+]
 
-
+DEBUG = False
 # Application definition
 
 INSTALLED_APPS = [
