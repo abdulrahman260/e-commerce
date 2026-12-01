@@ -14,7 +14,7 @@ A server-rendered e-commerce application built with Django. It supports product 
 
 ## Tech Stack
 
-- **Backend:** Python, Django 3.1.7
+- **Backend:** Python, Django 4.2.30
 - **Database:** SQLite
 - **Templates:** Django Template Language
 - **Frontend:** HTML, CSS, Bootstrap 4
@@ -61,11 +61,9 @@ E-commerceWebsite_using_Django/
 
 ### Prerequisites
 
-- Python 3.8 or 3.9 is recommended for Django 3.1.7 compatibility
+- Python 3.9 or newer is recommended for Django 4.2 compatibility
 - `pip`
 - `venv` (recommended)
-
-Python 3.10 and newer may require an updated Django release.
 
 ### 1. Clone the Repository
 

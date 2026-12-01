@@ -17,6 +17,7 @@
             <form action="/login" method="POST">
                 
                 {% csrf_token %}
+                <input type="hidden" name="return_url" value="{{ return_url }}">
 
                 {% if error%}
                 <div class="alert alert-danger" role="alert">

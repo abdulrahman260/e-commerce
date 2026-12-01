@@ -10,22 +10,33 @@ from store.models.orders import Order
 
 class CheckOut(View):
     def post(self, request):
-        address = request.POST.get('address')
-        phone = request.POST.get('phone')
-        customer = request.session.get('customer')
-        cart = request.session.get('cart')
-        products = Products.get_products_by_id(list(cart.keys()))
-        print(address, phone, customer, cart, products)
+        customer_id = request.session.get('customer')
+        if not customer_id:
+            return redirect('login')
+
+        address = request.POST.get('address', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        cart = request.session.get('cart') or {}
+        if not cart:
+            return redirect('cart')
+
+        product_ids = [int(pid) for pid in cart.keys()]
+        products = Products.get_products_by_id(product_ids)
+        if not products:
+            request.session['cart'] = {}
+            return redirect('cart')
 
         for product in products:
-            print(cart.get(str(product.id)))
-            order = Order(customer=Customer(id=customer),
+            quantity = cart.get(str(product.id))
+            if not quantity:
+                continue
+            order = Order(customer=Customer(id=customer_id),
                           product=product,
                           price=product.price,
                           address=address,
                           phone=phone,
-                          quantity=cart.get(str(product.id)))
-            order.save()
-        request.session['cart'] = {}
+                          quantity=quantity)
+            order.placeOrder()
 
-        return redirect('cart')
+        request.session['cart'] = {}
+        return redirect('orders')

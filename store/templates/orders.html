@@ -26,8 +26,14 @@
                 {% for order in orders %}
                 <tr>
                     <td>{{forloop.counter}}</td>
-                    <td><img style="height: 80px;" class="rounded-circle" src="{{order.product.image.url}}" alt=""></td>
-                    <td>{{order.product.name}}</td>
+                    <td>
+                        {% if order.product %}
+                            <img style="height: 80px;" class="rounded-circle" src="{% if order.product.image %}{{ order.product.image.url }}{% else %}https://via.placeholder.com/150{% endif %}" alt="{{ order.product.name }}">
+                        {% else %}
+                            <span class="text-muted">Product removed</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ order.product.name|default:'Product removed' }}</td>
                     <td>{{order.date}}</td>
                     <td>{{order.price|currency}}</td>
                     <td>{{order.quantity}}</td>
